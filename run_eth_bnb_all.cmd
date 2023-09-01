@@ -1,0 +1,1 @@
+python eth_bnb_lucky_seed_all.py
