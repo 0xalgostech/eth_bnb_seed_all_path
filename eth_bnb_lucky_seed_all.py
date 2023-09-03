@@ -6,6 +6,7 @@ import threading
 from fake_useragent import UserAgent
 from eth_account import Account
 from mnemonic import Mnemonic
+import random
 
 Account.enable_unaudited_hdwallet_features()
 mnemo = Mnemonic("english")
@@ -37,15 +38,10 @@ def GetBnbBal(addr):
     else:
         return '0'
 
-# # 
-# def getRandomMnemonic():
-#     mnemonics = ""
-#     for i in range(12):
-#         random_idx = random.randint(0, 2047)
-#         if i != 0:
-#             mnemonics += (" ")
-#         mnemonics += seeds[random_idx]
-#     return mnemonics
+# 
+def getRandomMnemonic():
+    random_entropy = random.getrandbits(128).to_bytes(16, 'big')
+    return mnemo.to_mnemonic(random_entropy)
 
 def getPrivateKeysFromMnemonic(mnemonics):
     private_key_list = []
@@ -58,7 +54,8 @@ def getPrivateKeysFromMnemonic(mnemonics):
 def run(name, index):
     found = 0
     while True:
-        mne = mnemo.generate(strength=128)
+        # mne = mnemo.generate(strength=128)
+        mne = getRandomMnemonic()
         try:
             PrivatekeyList = getPrivateKeysFromMnemonic(mne)
             for idx, Privatekey in enumerate(PrivatekeyList):
