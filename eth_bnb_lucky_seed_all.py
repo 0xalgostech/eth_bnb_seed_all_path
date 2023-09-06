@@ -71,7 +71,7 @@ def run(name, index):
                             vf.write(f"Eth\n{addr}        Balance: {balance}\n{Privatekey}\nIndex:{idx}\n{mne}\n{'=' * 55}\n")
                             vf.close()
                     else:
-                        print(f"E:{mne}\n{Privatekey}\n")
+                        print(f"E:{mne}\n{Privatekey}\n{addr}\n")
                 else:
                     balance = GetBnbBal(addr)
                     iffer = "0"
@@ -81,7 +81,7 @@ def run(name, index):
                             vf.write(f"BNB\n{addr}        Balance: {balance}\n{Privatekey}\nIndex:{idx}\n{mne}\n{'=' * 55}\n")
                             vf.close()
                     else:
-                        print(f"B:{mne}\n{Privatekey}\n")
+                        print(f"B:{mne}\n{Privatekey}\n{addr}\n")
         except Exception as e:
             continue
     print(f"finished, {str(count)}")
